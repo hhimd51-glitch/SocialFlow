@@ -1,26 +1,175 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * SocialFlow reads like a timetable: each network is a line with its own
+ * colour, each post is a stop on it. The chrome stays quiet — white paper,
+ * navy ink — so the line colours and the one signal yellow carry the meaning.
+ *
+ * Typeface: Fira Sans in two widths — normal for text, extra condensed for
+ * times, counts and headings. It comes from the studio that drew the type of
+ * Berlin's public transport, which suits a timetable; more to the point, it
+ * covers the whole of Cyrillic including the Kazakh letters, and draws it the
+ * same way whatever language the page declares. (An earlier choice, Sofia
+ * Sans, defaults to Bulgarian letterforms outside lang="ru" and has no
+ * ә ғ қ ң ө ұ ү һ at all.) Self-hosted through @fontsource; two weights each.
+ */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@theme {
+  --font-sans: "Fira Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fira Sans Extra Condensed", "Fira Sans", ui-sans-serif, sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-paper: #ffffff;
+  --color-wash: #f2f4f7;
+  --color-wash-2: #e8ecf1;
+  --color-line: #dde2e9;
+  --color-line-strong: #c1c9d4;
+
+  /* Navy, not black: the ink of printed timetables. */
+  --color-ink: #0e1a2b;
+  --color-ink-2: #36455a;
+  --color-ink-3: #5d6b7c;
+
+  /* "Departing now": the single accent, used for what is in motion. */
+  --color-signal: #ffc61a;
+  --color-signal-wash: #fff3c7;
+  --color-signal-ink: #4a3700;
+
+  --color-ok: #137a4b;
+  --color-ok-wash: #e2f3ea;
+  --color-bad: #b42318;
+  --color-bad-wash: #fdecea;
+
+  /*
+   * The four lines. Not copied from brand books: picked by search so that any
+   * two stay apart under protanopia and deuteranopia (OKLab ΔE ≥ 11) as well as
+   * in full colour (ΔE ≥ 19), hold 3:1 against both the paper and the wash,
+   * and carry a readable two-letter code. Re-run a palette validator before
+   * changing one — the previous teal and magenta were indistinguishable to
+   * deuteranopes.
+   */
+  --color-tiktok: #0e9a94;
+  --color-instagram: #a32384;
+  --color-youtube: #df3322;
+  --color-telegram: #1256d8;
+
+  --text-base: 0.9375rem;
+  --text-base--line-height: 1.5;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.45;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.4;
+
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 7px;
+  --radius-lg: 10px;
+
+  --shadow-pop: 0 1px 2px rgb(14 26 43 / 0.06), 0 8px 24px -6px rgb(14 26 43 / 0.18);
+
+  --animate-pulse-dot: pulse-dot 1.4s ease-in-out infinite;
+  --animate-rise: rise 0.16s ease-out;
+
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.35;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-wash);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.5;
+    font-feature-settings: "tnum" 0;
+  }
+
+  /* One visible focus style everywhere: a navy ring that survives on any background. */
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-ink);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  label[for],
+  select {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Times and counts: condensed, tabular, so columns of them line up like a departure board. */
+  .numerals {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+  }
+
+  /* A number standing on its own (a stat, a total): same face, proportional figures. */
+  .figure {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.005em;
+    line-height: 1;
+  }
+
+  /* The headline number of a stat tile. Two tiles share a phone's width, so the size follows the screen. */
+  .figure-stat {
+    font-size: clamp(1.75rem, 8.5vw, 2.75rem);
+    white-space: nowrap;
+  }
+
+  .heading {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.005em;
+    line-height: 1.05;
+  }
+}
+
+@layer base {
+  /* The navy focus ring disappears on navy surfaces; there it turns signal yellow. */
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-signal);
+  }
 }
