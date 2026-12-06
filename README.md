@@ -127,8 +127,8 @@ tests/                   тесты
 
 ## Лицензия
 
-Лицензия пока не выбрана. Пока файла `LICENSE` в репозитории нет, код можно читать, но права на его использование и изменение никому не переданы.
+[MIT](LICENSE). Код можно свободно использовать, менять и распространять, в том числе в коммерческих проектах; условие одно — сохранять уведомление об авторских правах и текст лицензии.
 
 ---
 
-**In English.** SocialFlow is an open-source, self-hosted scheduler that publishes one video to TikTok, Instagram, YouTube and Telegram at the times you choose. The interface is available in Russian and English, and the code comments are in English. Run `npm install && npm run dev` to try it locally with demo accounts; see [docs/platforms.md](docs/platforms.md) and [docs/deploy.md](docs/deploy.md) (both in Russian) for real networks and deployment.
+**In English.** SocialFlow is an open-source, self-hosted scheduler that publishes one video to TikTok, Instagram, YouTube and Telegram at the times you choose. The interface is available in Russian and English, and the code comments are in English. Run `npm install && npm run dev` to try it locally with demo accounts; see [docs/platforms.md](docs/platforms.md) and [docs/deploy.md](docs/deploy.md) (both in Russian) for real networks and deployment. Licensed under [MIT](LICENSE).
